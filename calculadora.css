@@ -1,0 +1,140 @@
+/* 
+   "*" meche em "todos os elementos" da página.
+*/
+* {
+    box-sizing: border-box;
+}
+
+/*
+    BODY = corpo da página inteira.
+*/
+body {
+    margin: 0;
+    padding: 12px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8e9f1;
+}
+
+.calculadora {
+    /* largura responsiva */
+    width: min(100%, 360px); /* cabe em telas pequenas sem ultrapassar 360px */
+    max-width: 360px;    /* nunca passa de 360px */
+    padding: clamp(12px, 5vw, 20px);
+    background-color: #e8b8d2;
+    border-radius: 30px;/* Arredonda os cantos da calculadora. */
+    box-shadow: 
+        0 30px 15px rgba(120, 70, 100, 0.50);
+}
+
+/*
+    VISOR = telinha que mostra os números.
+*/
+.visor {
+    width: 100%;/* largura total */
+    height: clamp(64px, 20vw, 87px);
+    margin-bottom: 20px; /* separa visor do teclado */
+    padding: 10px 15px; 
+    display: flex;
+    justify-content: flex-end;/* conteúdo no final do eixo horizontal */
+    align-items: center;  /* centraliza verticalmente */
+    background-color: #f5f5ed;
+    border-radius: 18px;
+    font-size: clamp(18px, 4vw, 28px); /* tamanho da fonte adaptável */
+    font-family: monospace;   
+    overflow: hidden; /* impede texto de sair da caixa */
+}
+
+/*
+    TECLADO = área dos botões.
+*/
+.teclado {
+    display: grid; /* organiza em linhas e colunas */
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais */
+    gap: 10px;/* espaço entre botões */
+}
+
+.teclado button {
+    width: 100%; /* ocupa toda a célula da grid */
+    height: clamp(48px, 15vw, 60px);
+    border: none;  
+    border-radius: 15px;
+    background-color: #f5dce8;
+    font-size: clamp(16px, 2vw, 22px); /* fonte adaptável */
+    font-family: Arial, sans-serif;
+    cursor: pointer; /* mãozinha no hover */
+    transition: 0.2s;   /* efeito suave */
+}
+
+.teclado button:hover {
+    background-color: #f0c7dc;
+    transform: translateY(-2px); /* levanta botão */
+}
+
+.teclado button:active {
+    transform: translateY(1px); /* efeito de pressionar */
+}
+
+/*
+BOTÕES DE OPERAÇÕES
+selecionamos vários IDs ao mesmo tempo.
+
+    #dividir = botão ÷
+    #vezes   = botão ×
+    #menos   = botão −
+    #mais    = botão +
+*/
+#dividir,
+#vezes,
+#menos,
+#mais {
+    background-color: #d98bb5;
+    color: white; /* texto branco */
+}
+#dividir:hover,
+#vezes:hover,
+#menos:hover,
+#mais:hover {
+    background-color: #cc78a7;
+}
+
+#igual {
+    background-color: #b85c91;
+    color: white;
+}
+#igual:hover {
+    background-color: #a94d82;
+}
+
+#ac {
+    background-color: #d98bb5;
+    color: white;
+}
+#ac:hover {
+    background-color: #cc78a7;
+}
+
+/*
+    MEDIA QUERY = ajustes para telas pequenas (celulares).
+*/
+@media (max-width: 480px) {
+    .teclado {
+        gap: 8px; /* espaço menor entre botões */
+    }
+}
+
+@media (max-width: 320px) {
+    body {
+        padding: 6px;
+    }
+
+    .calculadora {
+        padding: 10px;
+    }
+
+    .teclado {
+        gap: 5px;
+    }
+}
